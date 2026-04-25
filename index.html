@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>RzX Underground</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    background: black;
+    color: #00ffcc;
+    font-family: monospace;
+    overflow-x: hidden;
+}
+
+/* FUNDO */
+body::before {
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: repeating-linear-gradient(
+        0deg,
+        #00ffcc10,
+        #00ffcc10 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    animation: scan 6s linear infinite;
+    z-index:-1;
+}
+
+@keyframes scan {
+    0% {transform:translateY(0);}
+    100% {transform:translateY(100%);}
+}
+
+header {
+    padding:20px;
+    border-bottom:1px solid #00ffcc33;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logo {
+    font-size:22px;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow:2px 0 red,-2px 0 blue; }
+    50% { text-shadow:-2px 0 red,2px 0 blue; }
+    100% { text-shadow:2px 0 red,-2px 0 blue; }
+}
+
+.menu a {
+    color:#00ffcc;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+.hero {
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1 {
+    font-size:60px;
+    animation: glitch 1s infinite;
+}
+
+.btn {
+    margin-top:30px;
+    padding:12px 30px;
+    border:1px solid #00ffcc;
+    cursor:pointer;
+    display:inline-block;
+}
+
+.btn:hover {
+    background:red;
+    color:black;
+}
+
+.btn-purple {
+    margin-top:15px;
+    padding:12px 30px;
+    border:1px solid #a020f0;
+    color:#a020f0;
+    display:inline-block;
+    cursor:pointer;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:50px;
+}
+
+.card {
+    border:1px solid #00ffcc22;
+    padding:20px;
+}
+
+.terminal {
+    margin:50px;
+    border:1px solid #00ffcc33;
+    padding:20px;
+    height:200px;
+    overflow-y:auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RzX//UNDERGROUND</div>
+    <div class="menu">
+        <a href="#">Home</a>
+        <a href="#">System</a>
+        <a href="#">Access</a>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>ACCESS CORE</h1>
+    <p>unauthorized system interface</p>
+
+    <div class="btn" onclick="hack()">iniciar</div>
+    <div class="btn-purple" onclick="entrarServidor()">ENTRAR NO SERVIDOR</div>
+</section>
+
+<section class="cards">
+    <div class="card">Firewall<br>breach simulation active</div>
+    <div class="card">Tracker<br>location spoof enabled</div>
+    <div class="card">Core<br>system override ready</div>
+</section>
+
+<div class="terminal" id="terminal"></div>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+function addLine(text){
+    const div = document.createElement("div");
+    div.innerText = text;
+    terminal.appendChild(div);
+}
+
+function hack(){
+    const mensagens = [
+        "injecting payload...",
+        "bypassing security...",
+        "accessing node...",
+        "decrypting data...",
+        "ACCESS GRANTED"
+    ];
+
+    let i=0;
+
+    function loop(){
+        if(i<mensagens.length){
+            addLine(mensagens[i]);
+            i++;
+            setTimeout(loop,600);
+        } else {
+            setTimeout(()=>{
+                window.location.href="core.html";
+            },1200);
+        }
+    }
+
+    loop();
+}
+
+function entrarServidor(){
+    window.open("https://discord.gg/3XvYbVedHP","_blank");
+}
+</script>
+
+</body>
+</html>

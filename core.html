@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CORE</title>
+
+<style>
+body {
+    background:black;
+    color:#00ffcc;
+    font-family:monospace;
+}
+
+/* TITULO */
+h1 {
+    text-align:center;
+    margin-top:30px;
+    font-size:50px;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow:2px 0 red,-2px 0 blue; }
+    50% { text-shadow:-2px 0 red,2px 0 blue; }
+    100% { text-shadow:2px 0 red,-2px 0 blue; }
+}
+
+/* TERMINAL */
+.terminal {
+    width:80%;
+    margin:40px auto;
+    border:1px solid #00ffcc44;
+    padding:20px;
+}
+
+input {
+    background:black;
+    border:none;
+    color:#00ffcc;
+    outline:none;
+    width:100%;
+}
+
+/* LOADING */
+#loading {
+    display:none;
+    text-align:center;
+}
+
+.bar {
+    width:60%;
+    height:20px;
+    border:1px solid #00ffcc;
+    margin:auto;
+}
+
+.progress {
+    height:100%;
+    width:0%;
+    background:#00ffcc;
+}
+
+/* PAINEL */
+.panel {
+    display:none;
+    padding:30px;
+}
+
+.card {
+    border:1px solid #00ffcc33;
+    padding:20px;
+    margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>WELCOME TO THE CORE</h1>
+
+<div class="terminal" id="terminal">
+    > login: <input id="input">
+</div>
+
+<div id="loading">
+    <p>INITIALIZING CORE...</p>
+    <div class="bar">
+        <div class="progress" id="prog"></div>
+    </div>
+</div>
+
+<div class="panel" id="panel">
+    <h2>SYSTEM PANEL</h2>
+
+    <div class="card">
+        Discord<br>
+        <button onclick="discord()">Entrar</button>
+    </div>
+
+    <div class="card">
+        Tools<br>
+        <button>Open</button>
+    </div>
+
+    <div class="card">
+        Status<br>
+        ONLINE
+    </div>
+</div>
+
+<script>
+const input = document.getElementById("input");
+const terminal = document.getElementById("terminal");
+
+input.addEventListener("keydown", e=>{
+    if(e.key==="Enter"){
+        if(input.value==="admin"){
+            startLoading();
+        } else {
+            terminal.innerHTML += "<br>access denied";
+        }
+        input.value="";
+    }
+});
+
+function startLoading(){
+    document.getElementById("loading").style.display="block";
+
+    let w=0;
+    let prog=document.getElementById("prog");
+
+    let i=setInterval(()=>{
+        if(w>=100){
+            clearInterval(i);
+            document.getElementById("loading").style.display="none";
+            document.getElementById("panel").style.display="block";
+        }
+        w++;
+        prog.style.width=w+"%";
+    },25);
+}
+
+function discord(){
+    window.open("https://discord.gg/3XvYbVedHP");
+}
+</script>
+
+</body>
+</html>
